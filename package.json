@@ -1,0 +1,61 @@
+{
+  "name": "@syzygy-pqc/sanctuary-verify",
+  "version": "1.0.0",
+  "description": "Free Apache-2.0 Offline Courtroom Evidence Verifier CLI for SYZ-SANCTUARY-OS .sanctuary-proof.json bundles: verifies Dual-Family SHA-512||SHA3-512 Merkle roots, FIPS 204 ML-DSA-87 + FIPS 205 SLH-DSA-256s signatures offline via @noble/post-quantum, local SHA-512 media hashes, and 12 EU Directive 2024/1385 / eIDAS 2.0 / US FRE 902(14) evidentiary integrity checks.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Syzygy Holdings B.V. (Standalone EU Entity) & Syzygy Defense, Inc. (Standalone US Entity)",
+  "homepage": "https://github.com/arrowv14342492abdoul-ship-it/syz-sanctuary-verify#readme",
+  "bugs": {
+    "url": "https://github.com/arrowv14342492abdoul-ship-it/syz-sanctuary-verify/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arrowv14342492abdoul-ship-it/syz-sanctuary-verify.git"
+  },
+  "bin": {
+    "sanctuary-verify": "bin/sanctuary-verify.mjs",
+    "syz-sanctuary-verify": "bin/sanctuary-verify.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "sanctuary",
+    "anti-stalking",
+    "survivor-safety",
+    "courtroom-evidence",
+    "fre-902-14",
+    "eidas-2",
+    "pqc",
+    "post-quantum",
+    "ml-dsa-87",
+    "slh-dsa-256s",
+    "fips-204",
+    "fips-205",
+    "sha-512",
+    "sha3-512",
+    "merkle-tree",
+    "offline-verifier"
+  ],
+  "scripts": {
+    "test": "node --test test/sanctuaryVerify.test.mjs",
+    "selftest": "node bin/sanctuary-verify.mjs selftest"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
