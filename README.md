@@ -1,5 +1,12 @@
 # `@syzygy-pqc/sanctuary-verify`
 
+<!-- SYZYGY_W87_BADGES_START -->
+[![npm version](https://img.shields.io/npm/v/%40syzygy-pqc%2Fsanctuary-verify?color=06b6d4&label=npm)](https://www.npmjs.com/package/@syzygy-pqc/sanctuary-verify)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-10b981.svg)](./LICENSE)
+[![Node.js >=22](https://img.shields.io/badge/node-%3E%3D22-3b82f6.svg)](https://nodejs.org)
+[![Commercial Pro & x402](https://img.shields.io/badge/SYZYGY%20Pro%20%26%20x402-syzygy--pqc.eu-8b5cf6.svg)](https://syzygy-pqc.eu/?dealroom=commercial&pkg=sanctuary-verify&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sanctuary-shelter-annual)
+<!-- SYZYGY_W87_BADGES_END -->
+
 **Free Forever · Apache-2.0 Open-Core Offline Courtroom Evidence Verifier** for `SYZ-SANCTUARY-OS` (`.sanctuary-proof.json`) anti-stalking evidence bundles.
 
 Built by **Syzygy Holdings B.V.** (Standalone EU Entity · Netherlands) & **Syzygy Defense, Inc.** (Standalone US Entity) so judges, prosecutors, victim advocates, and defense counsel can independently verify stalking evidence bundles **100% offline with zero network calls and zero vendor lock-in**.
@@ -20,16 +27,16 @@ This CLI verifies all **12 deterministic courtroom integrity checks** completely
 
 ```bash
 # Run offline cryptographic selftest (mints & verifies real ML-DSA-87 + SLH-DSA-256s bundle)
-npx @syzygy-pqc/sanctuary-verify selftest
+yarn sanctuary-verify selftest
 
 # Verify a courtroom evidence bundle offline (zero internet required)
-npx @syzygy-pqc/sanctuary-verify verify case-evidence.sanctuary-proof.json
+yarn sanctuary-verify verify case-evidence.sanctuary-proof.json
 
 # Also cross-check local raw media files against the sealed SHA-512 custody hashes
-npx @syzygy-pqc/sanctuary-verify verify case-evidence.sanctuary-proof.json --verify-files ./raw-media/
+yarn sanctuary-verify verify case-evidence.sanctuary-proof.json --verify-files ./raw-media/
 
 # Emit machine-readable JSON audit report for judicial case systems
-npx @syzygy-pqc/sanctuary-verify verify case-evidence.sanctuary-proof.json --json
+yarn sanctuary-verify verify case-evidence.sanctuary-proof.json --json
 ```
 
 ---
@@ -69,3 +76,21 @@ console.log(report.valid, report.summary);
 ## License
 
 Apache License 2.0 — Free forever for survivors, domestic-violence shelters, courts, prosecutors, defense counsel, and legal-aid clinics worldwide.
+
+<!-- SYZYGY_W87_PLG_START -->
+---
+
+## Commercial Pro, Enterprise Fleet & Autonomous `x402` API
+
+This CLI is **€0 Forever (Apache-2.0)** for local and CI/CD verification. Need continuous multi-cluster automation, offline FIPS 204 ML-DSA-87 compliance certificates (`.syzygy-lic.json`), or pay-per-call AI agent verification?
+
+| Tier | Deployment & Capabilities | Pricing | Action |
+| :--- | :--- | :--- | :--- |
+| **Apache-2.0 Open-Core** | Local CLI, GitHub Actions, SARIF / CycloneDX CBOM | **€0 Forever** | `yarn add @syzygy-pqc/sanctuary-verify` |
+| **Pro Starter (Self-Serve Card / SEPA)** | 14-day business-email trial or instant `.syzygy-lic.json` ML-DSA-87 license (`--license`) | **From €0 Survivors / €4,800 Shelter** | [Start Pro / 14d Trial](https://syzygy-pqc.eu/?dealroom=commercial&pkg=sanctuary-verify&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sanctuary-shelter-annual) |
+| **Enterprise Suite (`SYZ-SANCTUARY-OS Duty-of-Care`)** | Multi-cluster SLA, DORA Art. 28 exit escrow, PEPPOL BIS 3.0 PO / SEPA Instant (-1% rebate) | **Fixed-Firm Commercial** | [Commercial Deal-Room](https://syzygy-pqc.eu/?dealroom=commercial&pkg=sanctuary-verify&cliff=cnsa2-cra-nis2-jan1&sku=syzygy-sanctuary-shelter-annual) |
+| **Autonomous `x402` v2 API** | Pay-per-call Base Mainnet EURC/USDC or prepaid credits (`POST /api/x402/invoke/dual-pqc-sign`) | **Micro-metered** | [`dual-pqc-sign`](https://syzygy-pqc.eu/api/x402/invoke/dual-pqc-sign) |
+
+- **Offline License Verification:** Pass `--license ./org.syzygy-lic.json` (or `SYZYGY_LICENSE`) for offline FIPS 204 ML-DSA-87 attestation badges in CI logs.
+- **Sovereign Portal & Security Contact:** [https://syzygy-pqc.eu](https://syzygy-pqc.eu/?dealroom=commercial) · `security@syzygy-pqc.eu` · Maintained by **Syzygy Holdings B.V.** (Netherlands · Standalone EU Entity).
+<!-- SYZYGY_W87_PLG_END -->
