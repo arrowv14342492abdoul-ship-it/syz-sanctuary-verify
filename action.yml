@@ -1,0 +1,86 @@
+name: 'SYZYGY Sanctuary Offline Courtroom Evidence Verifier'
+description: 'Offline Dual-PQC (ML-DSA-87 + SLH-DSA-256s), RFC 3161 DER, GPS-EXIF safety & SARIF 2.1.0 verifier.'
+author: 'Syzygy Holdings B.V.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  command:
+    description: 'CLI subcommand: verify, hash, or selftest'
+    required: false
+    default: 'selftest'
+  file:
+    description: 'Path to .sanctuary-proof.json bundle (or file to hash)'
+    required: false
+    default: ''
+  trusted-pubkey:
+    description: 'Path to trusted FIPS 204 ML-DSA-87 issuer SPKI PEM for court issuer pinning'
+    required: false
+    default: ''
+  verify-files:
+    description: 'Optional directory containing local raw evidence files for SHA-512/SHA3-512 & GPS-EXIF checks'
+    required: false
+    default: ''
+  format:
+    description: 'Output format: text, json, sarif, or cbom'
+    required: false
+    default: 'json'
+  license:
+    description: 'Optional base64 or path to offline ML-DSA-87 .syzygy-lic.json license'
+    required: false
+    default: ''
+  quiet:
+    description: 'Suppress non-essential stderr output (true/false)'
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run @syzygy-pqc/sanctuary-verify v1.1.0
+      shell: bash
+      env:
+        FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+        SYZYGY_LICENSE: ${{ inputs.license }}
+        SYZYGY_QUIET: ${{ inputs.quiet == 'true' && '1' || '0' }}
+        INPUT_CMD: ${{ inputs.command }}
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_PUBKEY: ${{ inputs.trusted-pubkey }}
+        INPUT_VFILES: ${{ inputs.verify-files }}
+        INPUT_FORMAT: ${{ inputs.format }}
+      run: |
+        set -euo pipefail
+        if [ ! -d "${{ github.action_path }}/node_modules/@noble/post-quantum" ]; then
+          npm --prefix "${{ github.action_path }}" install --omit=dev --no-audit --no-fund >/dev/null
+        fi
+        ARGS=("$INPUT_CMD")
+        if [ -n "$INPUT_FILE" ]; then
+          ARGS+=("$INPUT_FILE")
+        fi
+        if [ -n "$INPUT_PUBKEY" ]; then
+          ARGS+=("--trusted-pubkey" "$INPUT_PUBKEY" "--require-trusted-key")
+        fi
+        if [ -n "$INPUT_VFILES" ]; then
+          ARGS+=("--verify-files" "$INPUT_VFILES")
+        fi
+        ARGS+=("--format=$INPUT_FORMAT")
+        set +e
+        node "${{ github.action_path }}/bin/sanctuary-verify.mjs" "${ARGS[@]}"
+        EXIT_CODE=$?
+        set -e
+        STATUS="PASS"
+        if [ "$EXIT_CODE" -ne 0 ]; then STATUS="FAIL (exit $EXIT_CODE)"; fi
+        # SYZYGY_W87_STEP_SUMMARY
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### SYZYGY Courtroom Verification — \`@syzygy-pqc/sanctuary-verify@1.1.0\`"
+            echo ""
+            echo "| Package | License | Runtime Deps | Command | Status |"
+            echo "| :--- | :---: | :---: | :---: | :---: |"
+            echo "| \`@syzygy-pqc/sanctuary-verify\` | Apache-2.0 | 1 (\`@noble/post-quantum\`) | \`$INPUT_CMD\` | $STATUS |"
+            echo ""
+            echo "> Free forever for survivors & courts · Shelter/Enterprise suites: https://syzygy-pqc.eu/?dealroom=commercial&pkg=sanctuary-verify"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$EXIT_CODE"

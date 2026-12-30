@@ -1,7 +1,7 @@
 {
   "name": "@syzygy-pqc/sanctuary-verify",
-  "version": "1.0.0",
-  "description": "Free Apache-2.0 Offline Courtroom Evidence Verifier CLI for SYZ-SANCTUARY-OS .sanctuary-proof.json bundles: verifies Dual-Family SHA-512||SHA3-512 Merkle roots, FIPS 204 ML-DSA-87 + FIPS 205 SLH-DSA-256s signatures offline via @noble/post-quantum, local SHA-512 media hashes, and 12 EU Directive 2024/1385 / eIDAS 2.0 / US FRE 902(14) evidentiary integrity checks.",
+  "version": "1.1.0",
+  "description": "Free Apache-2.0 Offline Courtroom Evidence Verifier CLI for SYZ-SANCTUARY-OS .sanctuary-proof.json bundles (1 runtime dep: @noble/post-quantum): verifies RFC 8785 JCS + RFC 6962 SHA-512||SHA3-512 Merkle roots, FIPS 204 ML-DSA-87 + FIPS 205 SLH-DSA-256s signatures (RFC 9881/9909 OIDs) with --trusted-pubkey pinning, RFC 3161 ASN.1 DER TimeStampTokens, survivor PII/GPS-EXIF safety, and SARIF 2.1.0 / CycloneDX 1.6 CBOM output.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Syzygy Holdings B.V. (Standalone EU Entity) & Syzygy Defense, Inc. (Standalone US Entity)",
@@ -26,7 +26,8 @@
     "LICENSE",
     "README.md",
     "SECURITY.md",
-    "NOTICE"
+    "NOTICE",
+    "action.yml"
   ],
   "engines": {
     "node": ">=20.0.0"
@@ -38,15 +39,16 @@
     "courtroom-evidence",
     "fre-902-14",
     "eidas-2",
+    "rfc-3161",
+    "exif-safety",
     "pqc",
     "post-quantum",
     "ml-dsa-87",
     "slh-dsa-256s",
     "fips-204",
     "fips-205",
-    "sha-512",
-    "sha3-512",
-    "merkle-tree",
+    "sarif",
+    "cyclonedx",
     "offline-verifier"
   ],
   "scripts": {
